@@ -1,0 +1,19 @@
+{
+  "expo": {
+    "name": "K11 Bilgi Yarışması",
+    "slug": "bsm447-odev-g231210067",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#F4F6FA"
+    },
+    "android": {
+      "package": "com.batuhanunal.k11bilgiyarismasi"
+    },
+    "ios": {
+      "bundleIdentifier": "com.batuhanunal.k11bilgiyarismasi"
+    }
+  }
+}
