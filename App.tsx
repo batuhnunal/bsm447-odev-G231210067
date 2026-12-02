@@ -1,5 +1,4 @@
-import { NavigationContainer, DarkTheme, DefaultTheme } from '@react-navigation/native';
-import { StatusBar } from 'expo-status-bar';
+import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
 import { StatusBar, useColorScheme } from 'react-native';
 import { AppNavigator } from './src/navigation/AppNavigator';
 
