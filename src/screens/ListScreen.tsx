@@ -1,73 +1,81 @@
-import { useEffect, useState } from 'react';
-import { ActivityIndicator, Button, FlatList, StyleSheet, Text, View } from 'react-native';
+import { useEffect, useMemo, useState } from 'react';
+import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { CompositeScreenProps } from '@react-navigation/native';
 import type { MainTabParamList, RootStackParamList } from '../navigation/types';
 import { fetchTriviaQuestions, TriviaApiError, type TriviaQuestion } from '../services/triviaApi';
+import { useAppTheme } from '../theme/AppTheme';
 
-type Props = CompositeScreenProps<
-  BottomTabScreenProps<MainTabParamList, 'List'>,
-  NativeStackScreenProps<RootStackParamList>
->;
+type Props = CompositeScreenProps<BottomTabScreenProps<MainTabParamList, 'List'>, NativeStackScreenProps<RootStackParamList>>;
 
 export function ListScreen({ navigation }: Props) {
   const [questions, setQuestions] = useState<TriviaQuestion[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [search, setSearch] = useState('');
+  const { colors, mode, toggle } = useAppTheme();
 
   async function loadQuestions() {
-    setLoading(true);
-    setError(null);
-    try {
-      setQuestions(await fetchTriviaQuestions());
-    } catch (cause) {
-      setError(cause instanceof TriviaApiError ? cause.message : 'Sorular yüklenirken bir hata oluştu.');
-    } finally {
-      setLoading(false);
-    }
+    setLoading(true); setError(null);
+    try { setQuestions(await fetchTriviaQuestions()); }
+    catch (cause) { setError(cause instanceof TriviaApiError ? cause.message : 'Sorular yüklenirken bir hata oluştu.'); }
+    finally { setLoading(false); }
   }
+  useEffect(() => { void loadQuestions(); }, []);
 
-  useEffect(() => {
-    void loadQuestions();
-  }, []);
+  const filteredQuestions = useMemo(() => {
+    const normalizedSearch = search.trim().toLocaleLowerCase('tr-TR');
+    if (!normalizedSearch) return questions;
+    return questions.filter((item) => item.question.toLocaleLowerCase('tr-TR').includes(normalizedSearch));
+  }, [questions, search]);
 
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tarih bilgi yarışması</Text>
-      <Text style={styles.description}>Open Trivia DB · Tarih · Kategori 23</Text>
-      {loading ? <ActivityIndicator accessibilityLabel="Sorular yükleniyor" /> : null}
-      {error ? <Text accessibilityRole="alert" style={styles.error}>{error}</Text> : null}
-      {!loading && error ? <Button title="Yeniden dene" onPress={() => void loadQuestions()} /> : null}
-      <FlatList
-        style={styles.list}
-        data={questions}
-        keyExtractor={(item, index) => `${item.question}-${index}`}
-        renderItem={({ item, index }) => (
-          <View style={styles.card}>
-            <Text style={styles.question}>{index + 1}. {item.question}</Text>
-            <Text style={styles.meta}>Zorluk: {item.difficulty === 'easy' ? 'Kolay' : item.difficulty === 'medium' ? 'Orta' : 'Zor'}</Text>
-            <Button
-              title="Soruyu aç"
-              onPress={() => navigation.navigate('Detail', {
-                question: { question: item.question, difficulty: item.difficulty },
-              })}
-            />
-          </View>
-        )}
-        ListEmptyComponent={!loading && !error ? <Text style={styles.description}>Şu anda gösterilecek soru yok.</Text> : undefined}
-      />
+  const s = styles(colors);
+  return <View style={s.container}>
+    <View style={s.topRow}>
+      <View><Text style={s.eyebrow}>G231210067  ·  K11</Text><Text style={s.title}>Bilgi Yarışması</Text></View>
+      <Pressable accessibilityRole="button" accessibilityLabel={`${mode === 'dark' ? 'Aydınlık' : 'Karanlık'} temaya geç`} onPress={toggle} style={s.themeButton}>
+        <Text style={s.themeButtonText}>{mode === 'dark' ? '☀️' : '🌙'}</Text>
+      </Pressable>
     </View>
-  );
+    <Text style={s.subtitle}>Tarih 7 <Text style={s.dot}>•</Text> Tarih kategorisinden kendini sına</Text>
+    <View style={s.searchBox}><Text style={s.searchIcon}>⌕</Text><TextInput
+      value={search} onChangeText={setSearch} placeholder="Sorularda ara..." placeholderTextColor={colors.muted}
+      accessibilityLabel="Sorularda ara" returnKeyType="search" style={s.input} clearButtonMode="while-editing"
+    /></View>
+    <View style={s.sectionRow}><Text style={s.sectionTitle}>Sorular</Text><Text style={s.count}>{filteredQuestions.length} SORU</Text></View>
+    {loading ? <View style={s.state}><ActivityIndicator color={colors.accent} /><Text style={s.stateText}>Sorular hazırlanıyor...</Text></View> : null}
+    {error ? <View style={s.errorCard}><Text style={s.errorText}>{error}</Text><Pressable onPress={() => void loadQuestions()}><Text style={s.retry}>Yeniden dene  ↗</Text></Pressable></View> : null}
+    <FlatList
+      style={s.list} contentContainerStyle={s.listContent} data={filteredQuestions}
+      keyExtractor={(item) => item.question}
+      renderItem={({ item, index }) => {
+        const difficulty = item.difficulty === 'easy' ? 'Kolay' : item.difficulty === 'medium' ? 'Orta' : 'Zor';
+        return <Pressable style={({ pressed }) => [s.card, pressed && s.pressed]} onPress={() => navigation.navigate('Detail', { question: { question: item.question, difficulty } })}>
+          <View style={s.cardTop}><Text style={s.number}>Soru {String(index + 1).padStart(2, '0')}</Text><View style={[s.badge, item.difficulty === 'easy' ? s.easy : item.difficulty === 'hard' ? s.hard : s.medium]}><Text style={[s.badgeText, item.difficulty === 'hard' && { color: colors.wrong }]}>{difficulty}</Text></View></View>
+          <Text style={s.question}>{item.question}</Text>
+          <Text style={s.open}>Soruyu yanıtla  <Text style={s.arrow}>→</Text></Text>
+        </Pressable>;
+      }}
+      ListEmptyComponent={!loading && !error ? <View style={s.empty}><Text style={s.emptyEmoji}>⌕</Text><Text style={s.emptyTitle}>Eşleşme bulunamadı</Text><Text style={s.stateText}>Başka bir kelimeyle tekrar ara.</Text></View> : null}
+    />
+  </View>;
 }
 
-const styles = StyleSheet.create({
-  container: { flex: 1, padding: 24, gap: 12 },
-  title: { fontSize: 24, fontWeight: '700' },
-  description: { fontSize: 16, textAlign: 'center' },
-  error: { color: '#b42318', fontSize: 15 },
-  list: { flex: 1 },
-  card: { paddingVertical: 16, gap: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#888' },
-  question: { fontSize: 17, fontWeight: '600' },
-  meta: { fontSize: 14, opacity: 0.7, textTransform: 'capitalize' },
+const styles = (c: ReturnType<typeof useAppTheme>['colors']) => StyleSheet.create({
+  container: { flex: 1, paddingHorizontal: 22, paddingTop: 16 },
+  topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  eyebrow: { color: c.accent, fontSize: 11, fontWeight: '800', letterSpacing: 1.2, marginBottom: 6 },
+  title: { color: c.text, fontSize: 27, fontWeight: '800', letterSpacing: -0.7 },
+  subtitle: { color: c.muted, fontSize: 14, marginTop: 5, marginBottom: 20 }, dot: { color: c.accent },
+  themeButton: { width: 44, height: 44, borderRadius: 15, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center' }, themeButtonText: { fontSize: 19 },
+  searchBox: { height: 52, borderRadius: 15, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, marginBottom: 23 },
+  searchIcon: { color: c.muted, fontSize: 25, marginRight: 9, transform: [{ rotate: '-20deg' }] }, input: { flex: 1, color: c.text, fontSize: 15, paddingVertical: 0 },
+  sectionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }, sectionTitle: { color: c.text, fontSize: 18, fontWeight: '700' }, count: { color: c.muted, fontSize: 10, fontWeight: '800', letterSpacing: 1.1 },
+  list: { flex: 1, marginHorizontal: -4 }, listContent: { paddingHorizontal: 4, paddingBottom: 24, flexGrow: 1 },
+  card: { backgroundColor: c.surface, borderRadius: 18, borderWidth: 1, borderColor: c.border, padding: 17, marginBottom: 11 }, pressed: { opacity: 0.78, transform: [{ scale: 0.99 }] },
+  cardTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }, number: { color: c.muted, fontSize: 11, fontWeight: '700', letterSpacing: 0.7 }, badge: { borderRadius: 20, paddingHorizontal: 10, paddingVertical: 5 }, easy: { backgroundColor: '#DDF0E3' }, medium: { backgroundColor: '#F5EACB' }, hard: { backgroundColor: '#F6E1DE' }, badgeText: { color: '#427452', fontSize: 11, fontWeight: '800' },
+  question: { color: c.text, fontSize: 16, fontWeight: '700', lineHeight: 23 }, open: { color: c.accent, fontSize: 12, fontWeight: '700', marginTop: 15 }, arrow: { fontSize: 16 },
+  state: { padding: 25, alignItems: 'center', gap: 10 }, stateText: { color: c.muted, fontSize: 14 }, errorCard: { padding: 16, backgroundColor: c.surface, borderRadius: 14, gap: 8 }, errorText: { color: c.wrong, fontSize: 14 }, retry: { color: c.accent, fontWeight: '700' },
+  empty: { flex: 1, minHeight: 200, alignItems: 'center', justifyContent: 'center', gap: 8 }, emptyEmoji: { color: c.accent, fontSize: 35 }, emptyTitle: { color: c.text, fontSize: 17, fontWeight: '700' },
 });

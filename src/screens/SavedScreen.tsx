@@ -1,10 +1,12 @@
 import { StyleSheet, Text, View } from 'react-native';
+import { useAppTheme } from '../theme/AppTheme';
 
 export function SavedScreen() {
+  const { colors } = useAppTheme();
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Tekrar edeceğim sorular</Text>
-      <Text style={styles.description}>Kaydedilen sorular bu ekranda listelenecek.</Text>
+    <View style={[styles.container, { backgroundColor: colors.bg }]}>
+      <Text style={[styles.title, { color: colors.text }]}>Tekrar edeceğim sorular</Text>
+      <Text style={[styles.description, { color: colors.muted }]}>Kaydedilen sorular bu ekranda listelenecek.</Text>
     </View>
   );
 }

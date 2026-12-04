@@ -1,18 +1,20 @@
 import { StyleSheet, Text, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { RootStackParamList } from '../navigation/types';
+import { useAppTheme } from '../theme/AppTheme';
 
 type Props = NativeStackScreenProps<RootStackParamList, 'Detail'>;
 
 export function DetailScreen({ route }: Props) {
   const { question } = route.params;
+  const { colors } = useAppTheme();
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.label}>Soru detayı</Text>
-      <Text style={styles.question}>{question.question}</Text>
-      <Text>Zorluk: {question.difficulty}</Text>
-      <Text style={styles.note}>Karışık şıklar ve cevaplama alanı bu ekrana eklenecek.</Text>
+    <View style={[styles.container, { backgroundColor: colors.bg }]}>
+      <Text style={[styles.label, { color: colors.accent }]}>Tarih 7 · Soru</Text>
+      <Text style={[styles.question, { color: colors.text }]}>{question.question}</Text>
+      <Text style={{ color: colors.muted }}>Zorluk: {question.difficulty}</Text>
+      <Text style={[styles.note, { color: colors.muted }]}>Cevap seçenekleri yakında burada.</Text>
     </View>
   );
 }
