@@ -1,4 +1,9 @@
-export type QuestionSummary = { question: string; difficulty: string };
+export type QuestionSummary = {
+  question: string;
+  difficulty: string;
+  options: string[];
+  correctAnswer: string;
+};
 
 export type RootStackParamList = {
   MainTabs: undefined;

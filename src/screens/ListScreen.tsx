@@ -51,7 +51,7 @@ export function ListScreen({ navigation }: Props) {
       keyExtractor={(item) => item.question}
       renderItem={({ item, index }) => {
         const difficulty = item.difficulty === 'easy' ? 'Kolay' : item.difficulty === 'medium' ? 'Orta' : 'Zor';
-        return <Pressable style={({ pressed }) => [s.card, pressed && s.pressed]} onPress={() => navigation.navigate('Detail', { question: { question: item.question, difficulty } })}>
+        return <Pressable style={({ pressed }) => [s.card, pressed && s.pressed]} onPress={() => navigation.navigate('Detail', { question: { question: item.question, difficulty, options: item.options, correctAnswer: item.correctAnswer } })}>
           <View style={s.cardTop}><Text style={s.number}>Soru {String(index + 1).padStart(2, '0')}</Text><View style={[s.badge, item.difficulty === 'easy' ? s.easy : item.difficulty === 'hard' ? s.hard : s.medium]}><Text style={[s.badgeText, item.difficulty === 'hard' && { color: colors.wrong }]}>{difficulty}</Text></View></View>
           <Text style={s.question}>{item.question}</Text>
           <Text style={s.open}>Soruyu yanıtla  <Text style={s.arrow}>→</Text></Text>
