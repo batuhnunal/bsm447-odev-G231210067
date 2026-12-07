@@ -57,7 +57,7 @@ export function ListScreen({ navigation }: Props) {
           <Text style={s.open}>Soruyu yanıtla  <Text style={s.arrow}>→</Text></Text>
         </Pressable>;
       }}
-      ListEmptyComponent={!loading && !error ? <View style={s.empty}><Text style={s.emptyEmoji}>⌕</Text><Text style={s.emptyTitle}>Eşleşme bulunamadı</Text><Text style={s.stateText}>Başka bir kelimeyle tekrar ara.</Text></View> : null}
+      ListEmptyComponent={!loading && !error ? <View style={s.empty}><Text style={s.emptyEmoji}>⌕</Text><Text style={s.emptyTitle}>Eşleşme bulunamadı</Text><Text style={s.stateText}>Başka bir kelimeyle tekrar ara.</Text></View> : undefined}
     />
   </View>;
 }

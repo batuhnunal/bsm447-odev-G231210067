@@ -10,7 +10,7 @@ function AppContent() {
 
   return (
     <NavigationContainer theme={theme}>
-      <StatusBar barStyle={mode === 'dark' ? 'light-content' : 'dark-content'} backgroundColor={colors.bg} />
+      <StatusBar barStyle={mode === 'dark' ? 'light-content' : 'dark-content'} />
       <AppNavigator />
     </NavigationContainer>
   );

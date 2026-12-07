@@ -41,7 +41,7 @@ export function SavedScreen({ navigation }: Props) {
   const s = styles(colors);
   return <View style={s.container}>
     <Text style={s.eyebrow}>KİŞİSEL LİSTEN</Text>
-    <Text style={s.title}>Kaydedilen sorular</Text>
+    <Text style={s.title}>Tekrar edeceğim sorular</Text>
     <Text style={s.description}>Daha sonra tekrar etmek istediğin sorular burada.</Text>
     {loading ? <View style={s.center}><ActivityIndicator color={colors.accent} /><Text style={s.muted}>Kaydedilenler yükleniyor...</Text></View> : null}
     {error ? <View style={s.message}><Text style={s.error}>{error}</Text><Pressable onPress={() => void loadQuestions()}><Text style={s.action}>Yeniden dene</Text></Pressable></View> : null}
@@ -60,7 +60,7 @@ export function SavedScreen({ navigation }: Props) {
           <Text style={s.removeText}>{removing === item.question ? '...' : 'Çıkar'}</Text>
         </Pressable>
       </View>}
-      ListEmptyComponent={!loading && !error ? <View style={s.center}><Text style={s.bookmark}>▣</Text><Text style={s.emptyTitle}>Henüz kayıtlı soru yok</Text><Text style={s.muted}>Bir soruyu detay ekranından kaydedebilirsin.</Text></View> : null}
+      ListEmptyComponent={!loading && !error ? <View style={s.center}><Text style={s.bookmark}>▣</Text><Text style={s.emptyTitle}>Henüz kayıtlı soru yok</Text><Text style={s.muted}>Bir soruyu detay ekranından kaydedebilirsin.</Text></View> : undefined}
     />
   </View>;
 }
