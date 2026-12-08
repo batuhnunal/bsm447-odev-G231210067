@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, FlatList, Pressable, StyleSheet, Switch, Text, TextInput, View } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { BottomTabScreenProps } from '@react-navigation/bottom-tabs';
 import type { CompositeScreenProps } from '@react-navigation/native';
@@ -14,7 +14,7 @@ export function ListScreen({ navigation }: Props) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [search, setSearch] = useState('');
-  const { colors, mode, toggle } = useAppTheme();
+  const { colors, mode, ready: themeReady, saving: themeSaving, saveError: themeSaveError, setMode } = useAppTheme();
 
   async function loadQuestions() {
     setLoading(true); setError(null);
@@ -34,11 +34,21 @@ export function ListScreen({ navigation }: Props) {
   return <View style={s.container}>
     <View style={s.topRow}>
       <View><Text style={s.eyebrow}>G231210067  ·  K11</Text><Text style={s.title}>Bilgi Yarışması</Text></View>
-      <Pressable accessibilityRole="button" accessibilityLabel={`${mode === 'dark' ? 'Aydınlık' : 'Karanlık'} temaya geç`} onPress={toggle} style={s.themeButton}>
-        <Text style={s.themeButtonText}>{mode === 'dark' ? '☀️' : '🌙'}</Text>
-      </Pressable>
+      <View style={s.themeControl}>
+        <Text style={s.themeLabel}>{mode === 'dark' ? 'Karanlık' : 'Aydınlık'}</Text>
+        <Switch
+          accessibilityLabel="Karanlık tema"
+          value={mode === 'dark'}
+          disabled={!themeReady || themeSaving}
+          onValueChange={(isDark) => void setMode(isDark ? 'dark' : 'light')}
+          trackColor={{ false: colors.border, true: colors.accent }}
+          thumbColor={mode === 'dark' ? colors.surface : '#FFFFFF'}
+          ios_backgroundColor={colors.border}
+        />
+      </View>
     </View>
     <Text style={s.subtitle}>Tarih 7 <Text style={s.dot}>•</Text> Tarih kategorisinden kendini sına</Text>
+    {themeSaveError ? <Text accessibilityRole="alert" style={s.themeError}>Tema tercihi saklanamadı; yeniden başlatınca varsayılan tema kullanılabilir.</Text> : null}
     <View style={s.searchBox}><Text style={s.searchIcon}>⌕</Text><TextInput
       value={search} onChangeText={setSearch} placeholder="Sorularda ara..." placeholderTextColor={colors.muted}
       accessibilityLabel="Sorularda ara" returnKeyType="search" style={s.input} clearButtonMode="while-editing"
@@ -68,7 +78,7 @@ const styles = (c: ReturnType<typeof useAppTheme>['colors']) => StyleSheet.creat
   eyebrow: { color: c.accent, fontSize: 11, fontWeight: '800', letterSpacing: 1.2, marginBottom: 6 },
   title: { color: c.text, fontSize: 27, fontWeight: '800', letterSpacing: -0.7 },
   subtitle: { color: c.muted, fontSize: 14, marginTop: 5, marginBottom: 20 }, dot: { color: c.accent },
-  themeButton: { width: 44, height: 44, borderRadius: 15, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center' }, themeButtonText: { fontSize: 19 },
+  themeControl: { alignItems: 'center', gap: 2 }, themeLabel: { color: c.muted, fontSize: 10, fontWeight: '700' }, themeError: { color: c.wrong, fontSize: 12, marginTop: -12, marginBottom: 10 },
   searchBox: { height: 52, borderRadius: 15, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, marginBottom: 23 },
   searchIcon: { color: c.muted, fontSize: 25, marginRight: 9, transform: [{ rotate: '-20deg' }] }, input: { flex: 1, color: c.text, fontSize: 15, paddingVertical: 0 },
   sectionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }, sectionTitle: { color: c.text, fontSize: 18, fontWeight: '700' }, count: { color: c.muted, fontSize: 10, fontWeight: '800', letterSpacing: 1.1 },
