@@ -42,7 +42,7 @@ export function ListScreen({ navigation }: Props) {
           disabled={!themeReady || themeSaving}
           onValueChange={(isDark) => void setMode(isDark ? 'dark' : 'light')}
           trackColor={{ false: colors.border, true: colors.accent }}
-          thumbColor={mode === 'dark' ? colors.surface : '#FFFFFF'}
+          thumbColor={colors.surface}
           ios_backgroundColor={colors.border}
         />
       </View>
@@ -62,7 +62,7 @@ export function ListScreen({ navigation }: Props) {
       renderItem={({ item, index }) => {
         const difficulty = item.difficulty === 'easy' ? 'Kolay' : item.difficulty === 'medium' ? 'Orta' : 'Zor';
         return <Pressable style={({ pressed }) => [s.card, pressed && s.pressed]} onPress={() => navigation.navigate('Detail', { question: { question: item.question, difficulty, options: item.options, correctAnswer: item.correctAnswer } })}>
-          <View style={s.cardTop}><Text style={s.number}>Soru {String(index + 1).padStart(2, '0')}</Text><View style={[s.badge, item.difficulty === 'easy' ? s.easy : item.difficulty === 'hard' ? s.hard : s.medium]}><Text style={[s.badgeText, item.difficulty === 'hard' && { color: colors.wrong }]}>{difficulty}</Text></View></View>
+          <View style={s.cardTop}><Text style={s.number}>Soru {String(index + 1).padStart(2, '0')}</Text><View style={[s.badge, item.difficulty === 'easy' ? s.easy : item.difficulty === 'hard' ? s.hard : s.medium]}><Text style={item.difficulty === 'easy' ? s.easyText : item.difficulty === 'hard' ? s.hardText : s.mediumText}>{difficulty}</Text></View></View>
           <Text style={s.question}>{item.question}</Text>
           <Text style={s.open}>Soruyu yanıtla  <Text style={s.arrow}>→</Text></Text>
         </Pressable>;
@@ -84,7 +84,7 @@ const styles = (c: ReturnType<typeof useAppTheme>['colors']) => StyleSheet.creat
   sectionRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }, sectionTitle: { color: c.text, fontSize: 18, fontWeight: '700' }, count: { color: c.muted, fontSize: 10, fontWeight: '800', letterSpacing: 1.1 },
   list: { flex: 1, marginHorizontal: -4 }, listContent: { paddingHorizontal: 4, paddingBottom: 24, flexGrow: 1 },
   card: { backgroundColor: c.surface, borderRadius: 18, borderWidth: 1, borderColor: c.border, padding: 17, marginBottom: 11 }, pressed: { opacity: 0.78, transform: [{ scale: 0.99 }] },
-  cardTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }, number: { color: c.muted, fontSize: 11, fontWeight: '700', letterSpacing: 0.7 }, badge: { borderRadius: 20, paddingHorizontal: 10, paddingVertical: 5 }, easy: { backgroundColor: '#DDF0E3' }, medium: { backgroundColor: '#F5EACB' }, hard: { backgroundColor: '#F6E1DE' }, badgeText: { color: '#427452', fontSize: 11, fontWeight: '800' },
+  cardTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }, number: { color: c.muted, fontSize: 11, fontWeight: '700', letterSpacing: 0.7 }, badge: { borderRadius: 20, paddingHorizontal: 10, paddingVertical: 5 }, easy: { backgroundColor: c.easy }, medium: { backgroundColor: c.medium }, hard: { backgroundColor: c.hard }, easyText: { color: c.easyText, fontSize: 11, fontWeight: '800' }, mediumText: { color: c.mediumText, fontSize: 11, fontWeight: '800' }, hardText: { color: c.hardText, fontSize: 11, fontWeight: '800' },
   question: { color: c.text, fontSize: 16, fontWeight: '700', lineHeight: 23 }, open: { color: c.accent, fontSize: 12, fontWeight: '700', marginTop: 15 }, arrow: { fontSize: 16 },
   state: { padding: 25, alignItems: 'center', gap: 10 }, stateText: { color: c.muted, fontSize: 14 }, errorCard: { padding: 16, backgroundColor: c.surface, borderRadius: 14, gap: 8 }, errorText: { color: c.wrong, fontSize: 14 }, retry: { color: c.accent, fontWeight: '700' },
   empty: { flex: 1, minHeight: 200, alignItems: 'center', justifyContent: 'center', gap: 8 }, emptyEmoji: { color: c.accent, fontSize: 35 }, emptyTitle: { color: c.text, fontSize: 17, fontWeight: '700' },

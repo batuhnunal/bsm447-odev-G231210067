@@ -7,7 +7,7 @@
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
-      "backgroundColor": "#F4F6FA"
+      "backgroundColor": "#F6F5F1"
     },
     "android": {
       "package": "com.batuhanunal.k11bilgiyarismasi"

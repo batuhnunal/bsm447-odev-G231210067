@@ -3,8 +3,8 @@ import { useColorScheme } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
 const palettes = {
-  light: { bg: '#F6F5F1', surface: '#FFFFFF', text: '#20231F', muted: '#777B75', accent: '#55745B', accentSoft: '#E7EFE6', border: '#E6E7E1', correct: '#2E7D55', wrong: '#B94C47', selected: '#E9EEE6' },
-  dark: { bg: '#171A18', surface: '#222724', text: '#F1F3EF', muted: '#A0A8A0', accent: '#A5C5A5', accentSoft: '#2D3A30', border: '#343B36', correct: '#83C99C', wrong: '#F08D83', selected: '#334137' },
+  light: { bg: '#F6F5F1', surface: '#FFFFFF', text: '#20231F', muted: '#777B75', accent: '#55745B', accentSoft: '#E7EFE6', border: '#E6E7E1', correct: '#2E7D55', wrong: '#B94C47', selected: '#E9EEE6', easy: '#DDF0E3', medium: '#F5EACB', hard: '#F6E1DE', easyText: '#427452', mediumText: '#806522', hardText: '#9B4741' },
+  dark: { bg: '#171A18', surface: '#222724', text: '#F1F3EF', muted: '#A0A8A0', accent: '#A5C5A5', accentSoft: '#2D3A30', border: '#343B36', correct: '#83C99C', wrong: '#F08D83', selected: '#334137', easy: '#263B2D', medium: '#403821', hard: '#432C2A', easyText: '#A8D8B4', mediumText: '#E5CE85', hardText: '#F0A49D' },
 };
 type ThemeMode = 'light' | 'dark';
 type ThemeContextValue = {

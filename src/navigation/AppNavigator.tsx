@@ -12,7 +12,7 @@ const Stack = createNativeStackNavigator<RootStackParamList>();
 
 function MainTabs() {
   const { colors } = useAppTheme();
-  return <Tab.Navigator screenOptions={{ headerStyle: { backgroundColor: colors.bg }, headerTintColor: colors.text, sceneStyle: { backgroundColor: colors.bg }, tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border }, tabBarActiveTintColor: colors.accent }}>
+  return <Tab.Navigator screenOptions={{ headerStyle: { backgroundColor: colors.bg }, headerTintColor: colors.text, headerTitleStyle: { color: colors.text }, sceneStyle: { backgroundColor: colors.bg }, tabBarStyle: { backgroundColor: colors.surface, borderTopColor: colors.border }, tabBarActiveTintColor: colors.accent, tabBarInactiveTintColor: colors.muted }}>
     <Tab.Screen name="List" component={ListScreen} options={{ title: 'Bilgi Yarışması', tabBarLabel: 'Sorular', tabBarIcon: ({ color, size }) => <Text style={{ color, fontSize: size }}>📚</Text> }} />
     <Tab.Screen name="Saved" component={SavedScreen} options={{ title: 'Kaydedilenler', tabBarLabel: 'Kaydedilenler', tabBarIcon: ({ color, size }) => <Text style={{ color, fontSize: size }}>🔖</Text> }} />
   </Tab.Navigator>;
@@ -20,7 +20,7 @@ function MainTabs() {
 
 export function AppNavigator() {
   const { colors } = useAppTheme();
-  return <Stack.Navigator screenOptions={{ headerStyle: { backgroundColor: colors.bg }, headerTintColor: colors.text, contentStyle: { backgroundColor: colors.bg } }}>
+  return <Stack.Navigator screenOptions={{ headerStyle: { backgroundColor: colors.bg }, headerTintColor: colors.text, headerTitleStyle: { color: colors.text }, contentStyle: { backgroundColor: colors.bg } }}>
     <Stack.Screen name="MainTabs" component={MainTabs} options={{ headerShown: false }} />
     <Stack.Screen name="Detail" component={DetailScreen} options={({ route }) => ({ title: route.params.question.difficulty + ' soru' })} />
   </Stack.Navigator>;
