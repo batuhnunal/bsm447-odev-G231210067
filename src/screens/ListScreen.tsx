@@ -54,7 +54,7 @@ export function ListScreen({ navigation }: Props) {
       accessibilityLabel="Sorularda ara" returnKeyType="search" style={s.input} clearButtonMode="while-editing"
     /></View>
     <View style={s.sectionRow}><Text style={s.sectionTitle}>Sorular</Text><Text style={s.count}>{filteredQuestions.length} SORU</Text></View>
-    {loading ? <View style={s.state}><ActivityIndicator color={colors.accent} /><Text style={s.stateText}>Sorular hazırlanıyor...</Text></View> : null}
+    {loading ? <View style={s.stateCard}><ActivityIndicator color={colors.accent} size="small" /><Text style={s.stateText}>Sorular hazırlanıyor...</Text></View> : null}
     {error ? <View style={s.errorCard}><Text style={s.errorText}>{error}</Text><Pressable onPress={() => void loadQuestions()}><Text style={s.retry}>Yeniden dene  ↗</Text></Pressable></View> : null}
     <FlatList
       style={s.list} contentContainerStyle={s.listContent} data={filteredQuestions}
@@ -67,7 +67,7 @@ export function ListScreen({ navigation }: Props) {
           <Text style={s.open}>Soruyu yanıtla  <Text style={s.arrow}>→</Text></Text>
         </Pressable>;
       }}
-      ListEmptyComponent={!loading && !error ? <View style={s.empty}><Text style={s.emptyEmoji}>⌕</Text><Text style={s.emptyTitle}>Eşleşme bulunamadı</Text><Text style={s.stateText}>Başka bir kelimeyle tekrar ara.</Text></View> : undefined}
+      ListEmptyComponent={!loading && !error ? <View style={s.empty}><Text style={s.emptyEmoji}>{questions.length === 0 ? '◷' : '⌕'}</Text><Text style={s.emptyTitle}>{questions.length === 0 ? 'Henüz soru yok' : 'Eşleşme bulunamadı'}</Text><Text style={s.stateText}>{questions.length === 0 ? 'Sorular yüklendiğinde burada görünecek.' : 'Başka bir kelimeyle tekrar ara.'}</Text></View> : undefined}
     />
   </View>;
 }
@@ -86,6 +86,6 @@ const styles = (c: ReturnType<typeof useAppTheme>['colors']) => StyleSheet.creat
   card: { backgroundColor: c.surface, borderRadius: 18, borderWidth: 1, borderColor: c.border, padding: 17, marginBottom: 11 }, pressed: { opacity: 0.78, transform: [{ scale: 0.99 }] },
   cardTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }, number: { color: c.muted, fontSize: 11, fontWeight: '700', letterSpacing: 0.7 }, badge: { borderRadius: 20, paddingHorizontal: 10, paddingVertical: 5 }, easy: { backgroundColor: c.easy }, medium: { backgroundColor: c.medium }, hard: { backgroundColor: c.hard }, easyText: { color: c.easyText, fontSize: 11, fontWeight: '800' }, mediumText: { color: c.mediumText, fontSize: 11, fontWeight: '800' }, hardText: { color: c.hardText, fontSize: 11, fontWeight: '800' },
   question: { color: c.text, fontSize: 16, fontWeight: '700', lineHeight: 23 }, open: { color: c.accent, fontSize: 12, fontWeight: '700', marginTop: 15 }, arrow: { fontSize: 16 },
-  state: { padding: 25, alignItems: 'center', gap: 10 }, stateText: { color: c.muted, fontSize: 14 }, errorCard: { padding: 16, backgroundColor: c.surface, borderRadius: 14, gap: 8 }, errorText: { color: c.wrong, fontSize: 14 }, retry: { color: c.accent, fontWeight: '700' },
+  stateCard: { minHeight: 56, marginBottom: 14, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderRadius: 15 }, stateText: { color: c.muted, fontSize: 14 }, errorCard: { padding: 16, backgroundColor: c.surface, borderRadius: 14, gap: 8 }, errorText: { color: c.wrong, fontSize: 14 }, retry: { color: c.accent, fontWeight: '700' },
   empty: { flex: 1, minHeight: 200, alignItems: 'center', justifyContent: 'center', gap: 8 }, emptyEmoji: { color: c.accent, fontSize: 35 }, emptyTitle: { color: c.text, fontSize: 17, fontWeight: '700' },
 });

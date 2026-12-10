@@ -4,6 +4,7 @@
     "slug": "bsm447-odev-g231210067",
     "version": "1.0.0",
     "orientation": "portrait",
+    "icon": "./assets/icons/app-icon.png",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "splash": {
