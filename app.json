@@ -15,6 +15,12 @@
     },
     "ios": {
       "bundleIdentifier": "com.batuhanunal.k11bilgiyarismasi"
-    }
+    },
+    "extra": {
+      "eas": {
+        "projectId": "668e4060-78c1-4d7b-b093-80f83680afe7"
+      }
+    },
+    "owner": "batuhanunal"
   }
 }
