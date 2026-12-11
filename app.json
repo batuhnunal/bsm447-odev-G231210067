@@ -6,10 +6,6 @@
     "orientation": "portrait",
     "icon": "./assets/icons/app-icon.png",
     "userInterfaceStyle": "automatic",
-    "newArchEnabled": true,
-    "splash": {
-      "backgroundColor": "#F6F5F1"
-    },
     "android": {
       "package": "com.batuhanunal.k11bilgiyarismasi"
     },
